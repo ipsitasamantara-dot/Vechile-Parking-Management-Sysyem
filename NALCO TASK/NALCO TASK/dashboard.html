@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#08111f;
+color:white;
+}
+
+.nav{
+
+height:70px;
+padding:0 40px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:#111d30;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:orange;
+}
+
+.logout{
+
+padding:10px 20px;
+border:none;
+border-radius:10px;
+
+background:orange;
+cursor:pointer;
+}
+
+.container{
+padding:40px;
+}
+
+h1{
+margin-bottom:30px;
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+}
+
+.card{
+
+background:#15253d;
+
+padding:30px;
+
+border-radius:20px;
+
+transition:.5s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.number{
+
+font-size:45px;
+font-weight:bold;
+margin-top:15px;
+color:orange;
+}
+
+.actions{
+
+margin-top:40px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+
+padding:15px 25px;
+border:none;
+
+border-radius:15px;
+
+background:
+linear-gradient(90deg,#ff7a00,#ff3c00);
+
+color:white;
+
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+
+<div class="logo">
+VEHICLE PARKING
+</div>
+
+<button
+class="logout"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+
+<div class="container">
+
+<h1>
+Welcome Shivani 👋
+</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<h2>Total Slots</h2>
+
+<div class="number">
+200
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>Available Slots</h2>
+
+<div class="number">
+75
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>Parked Vehicles</h2>
+
+<div class="number">
+125
+</div>
+
+</div>
+
+</div>
+
+
+<div class="actions">
+
+<button class="btn">
+Manage Slots
+</button>
+
+<button class="btn">
+Vehicle Entry
+</button>
+
+<button class="btn">
+Reports
+</button>
+
+<button class="btn">
+Bookings
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function logout(){
+
+window.location=
+"index.html"
+
+}
+
+</script>
+
+</body>
+</html>

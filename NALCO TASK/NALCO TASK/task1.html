@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Login Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.login-box{
+    width:380px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-box{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#4facfe;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#008cdd;
+}
+
+.captcha-box{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.captcha{
+    background:#eee;
+    padding:10px 15px;
+    border-radius:8px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.strength{
+    font-size:14px;
+    margin-top:5px;
+}
+
+.keyboard{
+    margin-top:10px;
+}
+
+.key{
+    display:inline-block;
+    padding:10px;
+    margin:3px;
+    background:#ddd;
+    border-radius:5px;
+    cursor:pointer;
+    width:32px;
+    text-align:center;
+}
+
+.key:hover{
+    background:#bbb;
+}
+
+.otp-section{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Secure Login</h2>
+
+<div class="input-box">
+    <input type="text" placeholder="Username">
+</div>
+
+<div class="input-box">
+    <input type="password" id="password" placeholder="Password">
+    <div class="strength" id="strength"></div>
+</div>
+
+<div class="captcha-box">
+    <div class="captcha" id="captcha"></div>
+    <button onclick="generateCaptcha()" style="width:auto;padding:10px;">↻</button>
+</div>
+
+<div class="input-box">
+    <input type="text" id="captchaInput" placeholder="Enter Captcha">
+</div>
+
+<button onclick="sendOTP()">Send OTP</button>
+
+<div class="otp-section" id="otpSection">
+    <div class="input-box">
+        <input type="text" id="otpInput" placeholder="Enter OTP">
+    </div>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<h3 style="margin-top:15px;">Virtual Keyboard</h3>
+
+<div class="keyboard" id="keyboard"></div>
+
+</div>
+
+<script>
+
+// CAPTCHA
+let currentCaptcha = "";
+
+function generateCaptcha(){
+    let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    currentCaptcha = "";
+
+    for(let i=0;i<6;i++){
+        currentCaptcha += chars[Math.floor(Math.random()*chars.length)];
+    }
+
+    document.getElementById("captcha").innerText = currentCaptcha;
+}
+
+generateCaptcha();
+
+// PASSWORD STRENGTH
+document.getElementById("password").addEventListener("input", function(){
+
+    let password = this.value;
+    let strength = document.getElementById("strength");
+
+    if(password.length < 6){
+        strength.innerHTML = "Weak Password";
+        strength.style.color = "red";
+    }
+    else if(password.match(/[A-Z]/) && password.match(/[0-9]/) && password.length >= 8){
+        strength.innerHTML = "Strong Password";
+        strength.style.color = "green";
+    }
+    else{
+        strength.innerHTML = "Medium Password";
+        strength.style.color = "orange";
+    }
+
+});
+
+// OTP
+let generatedOTP = "";
+
+function sendOTP(){
+
+    let captchaInput = document.getElementById("captchaInput").value;
+
+    if(captchaInput !== currentCaptcha){
+        alert("Wrong Captcha!");
+        return;
+    }
+
+    generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+    alert("Your OTP is: " + generatedOTP);
+
+    document.getElementById("otpSection").style.display = "block";
+}
+
+function login(){
+
+    let otp = document.getElementById("otpInput").value;
+
+    if(otp == generatedOTP){
+        alert("Login Successful!");
+    }
+    else{
+        alert("Wrong OTP!");
+    }
+
+}
+
+// VIRTUAL KEYBOARD
+const keyboard = document.getElementById("keyboard");
+const keys = "QWERTYUIOPASDFGHJKLZXCVBNM1234567890";
+
+for(let key of keys){
+
+    let btn = document.createElement("div");
+    btn.classList.add("key");
+    btn.innerText = key;
+
+    btn.onclick = function(){
+        document.getElementById("password").value += key;
+    }
+
+    keyboard.appendChild(btn);
+}
+
+</script>
+
+</body>
+</html>

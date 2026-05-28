@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle Records</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#08111f;
+color:white;
+padding:30px;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:15px;
+margin-bottom:20px;
+border:none;
+border-radius:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:#15253d;
+border-radius:15px;
+overflow:hidden;
+}
+
+th,td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #333;
+}
+
+th{
+background:#1c2e4a;
+}
+
+button{
+padding:8px 15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:2px;
+}
+
+.delete{
+background:red;
+color:white;
+}
+
+.exit{
+background:orange;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>
+🚗 Vehicle Records
+</h1>
+
+<input
+id="search"
+placeholder="Search Vehicle Number">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Owner</th>
+<th>Vehicle</th>
+<th>Type</th>
+<th>Slot</th>
+<th>Time</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="table">
+
+</tbody>
+
+</table>
+
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+getDocs,
+deleteDoc,
+doc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const firebaseConfig={
+
+apiKey:"AIzaSyBWPfYVv-gB0V3pMTN-6NehCVHrM6q7ZNE",
+
+authDomain:"vehicle-parking-manageme-5166a.firebaseapp.com",
+
+projectId:"vehicle-parking-manageme-5166a",
+
+storageBucket:"vehicle-parking-manageme-5166a.firebasestorage.app",
+
+messagingSenderId:"756346152895",
+
+appId:"1:756346152895:web:2a185c2d76e3a10c89e30a"
+
+};
+
+
+const app=
+initializeApp(firebaseConfig);
+
+const db=
+getFirestore(app);
+
+
+
+document
+.getElementById(
+"search"
+)
+.addEventListener(
+"keyup",
+showData
+);
+
+
+
+async function showData(){
+
+let snapshot=
+await getDocs(
+collection(
+db,
+"vehicles"
+)
+);
+
+
+let search=
+document
+.getElementById(
+"search"
+)
+.value
+.toLowerCase();
+
+
+let txt="";
+
+
+snapshot.forEach((d)=>{
+
+let id=d.id;
+
+let v=d.data();
+
+
+if(
+v.vehicle
+.toLowerCase()
+.includes(search)
+){
+
+txt+=`
+
+<tr>
+
+<td>${v.owner}</td>
+
+<td>${v.vehicle}</td>
+
+<td>${v.type}</td>
+
+<td>${v.slot}</td>
+
+<td>${new Date(v.time).toLocaleString()}</td>
+
+<td>
+
+<button
+class="exit"
+onclick="exitVehicle('${id}')">
+
+Exit
+
+</button>
+
+<button
+class="delete"
+onclick="del('${id}')">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`
+
+}
+
+})
+
+
+document
+.getElementById(
+"table"
+)
+.innerHTML=
+txt;
+
+}
+
+
+
+window.del=
+async function(id){
+
+await deleteDoc(
+
+doc(
+db,
+"vehicles",
+id
+)
+
+);
+
+showData();
+
+}
+
+
+
+window.exitVehicle=
+async function(id){
+
+let snapshot=
+await getDocs(
+collection(
+db,
+"vehicles"
+)
+);
+
+let vehicleData=null;
+
+
+// find selected vehicle
+snapshot.forEach((d)=>{
+
+if(d.id===id){
+
+vehicleData=
+d.data();
+
+}
+
+});
+
+
+if(!vehicleData){
+
+alert(
+"Vehicle not found"
+);
+
+return;
+
+}
+
+
+// amount calculate
+let amount=20;
+
+if(
+vehicleData.type=="Car"
+){
+
+amount=50;
+
+}
+
+else if(
+vehicleData.type=="Truck"
+){
+
+amount=80;
+
+}
+
+
+
+// save payment history
+let payments=
+JSON.parse(
+localStorage.getItem(
+"payments"
+)
+)||[];
+
+
+payments.push({
+
+vehicle:
+vehicleData.vehicle,
+
+owner:
+vehicleData.owner,
+
+amount:
+amount,
+
+time:
+new Date()
+.toLocaleString()
+
+});
+
+
+localStorage.setItem(
+
+"payments",
+
+JSON.stringify(
+payments)
+
+);
+
+
+// PDF receipt
+let { jsPDF }=
+window.jspdf;
+
+
+let pdf=
+new jsPDF();
+
+
+pdf.setFontSize(
+18
+);
+
+pdf.text(
+"Parking Receipt",
+20,
+20
+);
+
+
+pdf.setFontSize(
+12
+);
+
+pdf.text(
+"Vehicle: "+
+vehicleData.vehicle,
+20,
+40
+);
+
+pdf.text(
+"Owner: "+
+vehicleData.owner,
+20,
+50
+);
+
+pdf.text(
+"Type: "+
+vehicleData.type,
+20,
+60
+);
+
+pdf.text(
+"Slot: "+
+vehicleData.slot,
+20,
+70
+);
+
+pdf.text(
+"Amount: ₹"+
+amount,
+20,
+80
+);
+
+pdf.text(
+"Date: "+
+new Date()
+.toLocaleString(),
+20,
+90
+);
+
+
+pdf.save(
+"receipt.pdf"
+);
+
+
+// success
+alert(
+"Vehicle Exit Successful ✅"
+);
+
+
+// delete vehicle
+await deleteDoc(
+
+doc(
+db,
+"vehicles",
+id
+)
+
+);
+
+
+showData();
+
+}
+
+showData();
+
+</script>
+
+</body>
+</html>

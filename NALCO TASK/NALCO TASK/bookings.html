@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Bookings</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#08111f;
+color:white;
+padding:30px;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+.card{
+
+background:#15253d;
+
+padding:25px;
+
+border-radius:20px;
+
+margin-bottom:20px;
+
+}
+
+button{
+
+padding:10px 18px;
+
+background:red;
+
+border:none;
+
+border-radius:10px;
+
+color:white;
+
+cursor:pointer;
+
+margin-top:10px;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>
+📋 My Bookings
+</h1>
+
+<div id="data">
+
+</div>
+
+<script>
+
+function showBookings(){
+
+let bookings=
+JSON.parse(
+localStorage.getItem(
+"bookings"
+)
+)||[];
+
+
+let txt="";
+
+
+bookings.forEach((b,index)=>{
+
+txt+=`
+
+<div class="card">
+
+<h2>
+🚗 ${b.vehicle}
+</h2>
+
+<p>
+Name: ${b.name}
+</p>
+
+<p>
+Type: ${b.type}
+</p>
+
+<p>
+Slot: ${b.slot}
+</p>
+
+<p>
+Booked: ${b.date}
+</p>
+
+<button
+onclick="cancelBooking(${index})">
+
+Cancel Booking
+
+</button>
+
+</div>
+
+`;
+
+});
+
+
+document
+.getElementById(
+"data"
+)
+.innerHTML=txt;
+
+}
+
+
+
+function cancelBooking(index){
+
+let bookings=
+JSON.parse(
+localStorage.getItem(
+"bookings"
+)
+)||[];
+
+
+bookings.splice(
+index,
+1
+);
+
+
+localStorage.setItem(
+
+"bookings",
+
+JSON.stringify(
+bookings
+)
+
+);
+
+
+showBookings();
+
+}
+
+
+showBookings();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Chatbot</title>
+
+    <style>
+        
+        
+/* ================= CHATBOT ================= */
+
+.chat-container {
+position: fixed;
+bottom: 20px;
+right: 20px;
+width: 360px;
+height: 520px;
+background: rgba(255,255,255,0.15);
+backdrop-filter: blur(15px);
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 0 0 20px rgba(0,0,0,0.3);
+border: 1px solid rgba(255,255,255,0.2);
+z-index: 9999;
+display: flex;
+flex-direction: column;
+}
+
+.chat-container header {
+background: rgba(0,0,0,0.2);
+padding: 15px;
+text-align: center;
+color: rgb(26, 12, 12);
+font-size: 18px;
+font-weight: bold;
+}
+
+.chat-box {
+flex: 1;
+padding: 15px;
+overflow-y: auto;
+}
+
+.message {
+padding: 10px;
+margin: 10px 0;
+border-radius: 12px;
+max-width: 80%;
+line-height: 1.5;
+font-size: 14px;
+}
+
+.user-message {
+background: #7a00ff;
+color: white;
+margin-left: auto;
+}
+
+.bot-message {
+background: rgba(255,255,255,0.9);
+color: black;
+}
+
+.input-area {
+display: flex;
+padding: 10px;
+background: rgba(0,0,0,0.15);
+}
+
+#user-input {
+flex: 1;
+padding: 12px;
+border: none;
+outline: none;
+border-radius: 10px;
+font-size: 14px;
+}
+
+#send-btn {
+padding: 12px 18px;
+border: none;
+margin-left: 10px;
+border-radius: 10px;
+background: linear-gradient(90deg,#ff7a00,#ff3c00);
+color: white;
+font-weight: bold;
+cursor: pointer;
+}
+
+#send-btn:hover {
+transform: scale(1.03);
+}
+
+@media(max-width:768px){
+
+.chat-container{
+width:95%;
+right:10px;
+left:10px;
+bottom:10px;
+height:500px;
+}
+
+}
+
+        /* PASTE CSS HERE */
+
+    </style>
+</head>
+
+<body>
+<!-- AI CHATBOT START -->
+
+<div class="chat-container">
+
+<header>
+<h1>AI ChatBot 🤖</h1>
+</header>
+
+<div id="chat-box" class="chat-box"></div>
+
+<div class="input-area">
+<input type="text" id="user-input" placeholder="Type your message..."/>
+<button id="send-btn">Send</button>
+</div>
+
+</div>
+
+<!-- AI CHATBOT END -->
+
+    <!-- PASTE CHATBOT HTML HERE -->
+
+
+
+    <script>
+        const chatBox = document.getElementById("chat-box");
+const userInput = document.getElementById("user-input");
+const sendBtn = document.getElementById("send-btn");
+
+function addMessage(message, className) {
+
+const msgDiv = document.createElement("div");
+
+msgDiv.classList.add("message", className);
+
+msgDiv.textContent = message;
+
+chatBox.appendChild(msgDiv);
+
+chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function showTyping() {
+
+const typingDiv = document.createElement("div");
+
+typingDiv.classList.add("message", "bot-message");
+
+typingDiv.textContent = "AI is typing...";
+
+chatBox.appendChild(typingDiv);
+
+chatBox.scrollTop = chatBox.scrollHeight;
+
+return typingDiv;
+}
+/*
+async function getBotReply(userMessage) {
+
+const apiKey = "YOUR_GOOGLE_API_KEY_HERE";
+
+const url =
+`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+try {
+
+const response = await fetch(url, {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+contents: [
+{
+parts: [
+{ text: userMessage }
+]
+}
+]
+})
+});
+
+if (!response.ok) {
+return `Error: ${response.status}`;
+}
+
+const data = await response.json();
+
+return data.candidates[0].content.parts[0].text;
+
+} catch (err) {
+
+return "Error contacting Gemini API";
+}
+} */
+async function getBotReply(userMessage){
+
+userMessage = userMessage.toLowerCase();
+
+if(userMessage.includes("hello") || userMessage.includes("hi")){
+
+return "Hello 👋 Welcome to Vehicle Parking Management System.";
+
+}
+
+else if(userMessage.includes("parking")){
+
+return "Our smart parking system helps manage vehicle entry, exit, slot allocation, and monitoring.";
+
+}
+
+else if(userMessage.includes("project")){
+
+return "This project is developed using HTML, CSS, JavaScript, and AI chatbot integration.";
+
+}
+
+else if(userMessage.includes("technology")){
+
+return "Technologies used are HTML, CSS, JavaScript, LocalStorage, and Gemini AI API.";
+
+}
+
+else if(userMessage.includes("team")){
+
+return "This project was developed as an academic and internship project.";
+
+}
+
+else if(userMessage.includes("bye")){
+
+return "Thank you for visiting 😊";
+
+}
+
+else{
+
+return "Sorry, I am still learning. Please ask another questions from Hello, Parking, Project, Technology, Team, Bye.";
+
+}
+}
+
+sendBtn.onclick = async () => {
+
+const message = userInput.value.trim();
+
+if(message === "") return;
+
+addMessage(message, "user-message");
+
+userInput.value = "";
+
+const typingDiv = showTyping();
+
+const botReply = await getBotReply(message);
+
+typingDiv.remove();
+
+addMessage(botReply, "bot-message");
+
+localStorage.setItem("chatHistory", chatBox.innerHTML);
+};
+
+userInput.addEventListener("keypress", (e) => {
+
+if(e.key === "Enter"){
+sendBtn.click();
+}
+
+});
+
+window.onload = () => {
+
+const savedChats = localStorage.getItem("chatHistory");
+
+if(savedChats){
+chatBox.innerHTML = savedChats;
+}
+
+};
+
+
+        // PASTE JAVASCRIPT HERE
+
+    </script>
+
+</body>
+</html>

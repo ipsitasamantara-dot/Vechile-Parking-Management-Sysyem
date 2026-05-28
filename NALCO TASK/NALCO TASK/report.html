@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports Dashboard</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#08111f;
+color:white;
+padding:30px;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+}
+
+.card{
+
+background:#15253d;
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+.number{
+
+font-size:35px;
+
+color:orange;
+
+font-weight:bold;
+
+margin-top:10px;
+
+}
+
+button{
+
+padding:15px 20px;
+
+border:none;
+
+border-radius:10px;
+
+background:orange;
+
+color:white;
+
+margin-top:30px;
+
+cursor:pointer;
+
+display:block;
+
+margin-left:auto;
+margin-right:auto;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+📊 Reports Dashboard
+</h1>
+
+<div class="grid">
+
+<div class="card">
+<h2>Total Vehicles</h2>
+<div id="vehicles" class="number"></div>
+</div>
+
+<div class="card">
+<h2>Total Revenue</h2>
+<div id="revenue" class="number"></div>
+</div>
+
+<div class="card">
+<h2>Total Bookings</h2>
+<div id="bookings" class="number"></div>
+</div>
+
+<div class="card">
+<h2>Occupied Slots</h2>
+<div id="occupied" class="number"></div>
+</div>
+
+<div class="card">
+<h2>Available Slots</h2>
+<div id="available" class="number"></div>
+</div>
+
+<div class="card">
+<h2>Total Guards</h2>
+<div id="guards" class="number"></div>
+</div>
+
+</div>
+
+<button onclick="downloadPDF()">
+Download Report PDF
+</button>
+
+
+<script>
+
+let vehicles=
+JSON.parse(
+localStorage.getItem(
+"vehicles"
+)
+)||[];
+
+let payments=
+JSON.parse(
+localStorage.getItem(
+"payments"
+)
+)||[];
+
+let bookings=
+JSON.parse(
+localStorage.getItem(
+"bookings"
+)
+)||[];
+
+let guards=
+JSON.parse(
+localStorage.getItem(
+"guards"
+)
+)||[];
+
+
+let occupied=
+bookings.length;
+
+let totalSlots=200;
+
+let available=
+totalSlots-occupied;
+
+
+let revenue=0;
+
+payments.forEach(p=>{
+
+revenue+=
+Number(p.amount);
+
+});
+
+
+document.getElementById(
+"vehicles"
+).innerHTML=
+vehicles.length;
+
+document.getElementById(
+"revenue"
+).innerHTML=
+"₹"+revenue;
+
+document.getElementById(
+"bookings"
+).innerHTML=
+bookings.length;
+
+document.getElementById(
+"occupied"
+).innerHTML=
+occupied;
+
+document.getElementById(
+"available"
+).innerHTML=
+available;
+
+document.getElementById(
+"guards"
+).innerHTML=
+guards.length;
+
+
+
+function downloadPDF(){
+
+let {jsPDF}=
+window.jspdf;
+
+let pdf=
+new jsPDF();
+
+
+pdf.text(
+"Vehicle Parking System Report",
+20,
+20
+);
+
+pdf.text(
+"Total Vehicles: "+
+vehicles.length,
+20,
+40
+);
+
+pdf.text(
+"Revenue: ₹"+
+revenue,
+20,
+50
+);
+
+pdf.text(
+"Bookings: "+
+bookings.length,
+20,
+60
+);
+
+pdf.text(
+"Occupied: "+
+occupied,
+20,
+70
+);
+
+pdf.text(
+"Available: "+
+available,
+20,
+80
+);
+
+pdf.text(
+"Guards: "+
+guards.length,
+20,
+90
+);
+
+pdf.save(
+"report.pdf"
+);
+
+}
+
+</script>
+
+</body>
+</html>

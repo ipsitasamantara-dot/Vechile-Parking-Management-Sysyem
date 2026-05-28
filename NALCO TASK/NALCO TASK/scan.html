@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>QR Scanner</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+
+body{
+
+background:#08111f;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:30px;
+
+}
+
+#reader{
+
+width:400px;
+margin:auto;
+background:white;
+padding:10px;
+border-radius:20px;
+
+}
+
+#result{
+
+margin-top:30px;
+background:#15253d;
+padding:20px;
+border-radius:15px;
+display:none;
+
+}
+
+input{
+
+margin-top:20px;
+padding:10px;
+background:white;
+border-radius:10px;
+
+}
+
+button{
+
+margin-top:15px;
+padding:12px 25px;
+background:orange;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+
+}
+
+button:hover{
+
+opacity:.9;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+📷 Scan Parking QR
+</h1>
+
+
+<div id="reader"></div>
+
+
+<br>
+
+<input
+type="file"
+id="qrFile"
+accept="image/*">
+
+
+<br>
+
+<button
+onclick="scanImage()">
+
+Scan Uploaded QR
+
+</button>
+
+
+<div id="result">
+
+</div>
+
+
+
+<script>
+
+// image scanner
+const html5QrCode=
+new Html5Qrcode(
+"reader"
+);
+
+
+// camera scan
+function onScanSuccess(decodedText){
+
+showResult(
+decodedText
+);
+
+
+// stop repeated scan
+scanner.clear();
+
+}
+
+
+
+let scanner=
+
+new Html5QrcodeScanner(
+
+"reader",
+
+{
+
+fps:10,
+
+qrbox:250
+
+}
+
+);
+
+
+scanner.render(
+onScanSuccess
+);
+
+
+
+
+// upload image scan
+function scanImage(){
+
+let file=
+
+document
+.getElementById(
+"qrFile"
+)
+.files[0];
+
+
+if(!file){
+
+alert(
+"Select QR image first"
+);
+
+return;
+
+}
+
+
+
+html5QrCode
+.scanFile(
+file,
+true
+)
+
+.then(decodedText=>{
+
+showResult(
+decodedText
+);
+
+})
+
+.catch(err=>{
+
+alert(
+"QR not detected ❌"
+);
+
+console.log(
+err
+);
+
+});
+
+}
+
+
+
+// show result
+function showResult(data){
+
+document
+.getElementById(
+"result"
+)
+.style.display=
+"block";
+
+
+document
+.getElementById(
+"result"
+)
+.innerHTML=
+
+`
+
+<h2>
+
+Vehicle Verified ✅
+
+</h2>
+
+<pre>
+
+${data}
+
+</pre>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>

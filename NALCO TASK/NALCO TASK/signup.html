@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sign Up - Vehicle Parking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.7)),
+url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1974");
+
+background-size:cover;
+background-position:center;
+overflow:auto;
+
+}
+
+.container{
+
+width:450px;
+padding:35px;
+
+backdrop-filter:blur(15px);
+
+background:rgba(255,255,255,.08);
+
+border-radius:30px;
+
+border:1px solid rgba(255,255,255,.2);
+
+box-shadow:0 0 40px rgba(0,0,0,.6);
+
+color:white;
+
+}
+
+h1{
+
+text-align:center;
+margin-bottom:25px;
+font-size:35px;
+
+}
+
+input,select{
+
+width:100%;
+
+padding:14px;
+
+margin:10px 0;
+
+border:none;
+outline:none;
+
+border-radius:14px;
+
+background:#16263d;
+
+color:white;
+
+}
+
+input::placeholder{
+color:#bbb;
+}
+
+.passwordBox{
+position:relative;
+}
+
+.eye{
+
+position:absolute;
+
+right:20px;
+top:25px;
+
+cursor:pointer;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+margin-top:20px;
+
+border:none;
+
+border-radius:18px;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+90deg,
+#ff7a00,
+#ff3c00
+);
+
+color:white;
+
+transition:.5s;
+
+}
+
+button:hover{
+
+transform:scale(1.04);
+
+}
+
+.bottom{
+
+margin-top:20px;
+text-align:center;
+
+}
+
+a{
+color:orange;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+<body>
+
+
+<div class="container">
+
+<h1>Create Account</h1>
+
+<form onsubmit="return signup()">
+
+<input
+type="text"
+id="name"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+<input
+type="tel"
+placeholder="Phone Number"
+pattern="[0-9]{10}"
+required>
+
+<input
+type="text"
+placeholder="Vehicle Number"
+required>
+
+<select id="role">
+
+<option>Select Role</option>
+
+<option>User</option>
+
+<option>Guard</option>
+
+<option>Admin</option>
+
+</select>
+
+
+<div class="passwordBox">
+
+<input
+type="password"
+id="pass"
+placeholder="Password"
+required>
+
+<span
+class="eye"
+onclick="show1()">
+
+👁
+
+</span>
+
+</div>
+
+
+<div class="passwordBox">
+
+<input
+type="password"
+id="cpass"
+placeholder="Confirm Password"
+required>
+
+<span
+class="eye"
+onclick="show2()">
+
+👁
+
+</span>
+
+</div>
+
+<button>
+
+CREATE ACCOUNT
+
+</button>
+
+</form>
+
+
+<div class="bottom">
+
+Already have account?
+
+<a href="index.html">
+
+Login
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function show1(){
+
+let x=
+document.getElementById(
+"pass"
+);
+
+x.type=
+x.type=="password"
+?
+"text"
+:
+"password";
+
+}
+
+
+function show2(){
+
+let x=
+document.getElementById(
+"cpass"
+);
+
+x.type=
+x.type=="password"
+?
+"text"
+:
+"password";
+
+}
+
+
+function signup(){
+
+let name=
+document.getElementById(
+"name"
+).value;
+
+
+let email=
+document.getElementById(
+"email"
+).value;
+
+
+let role=
+document.getElementById(
+"role"
+).value;
+
+
+let p=
+document.getElementById(
+"pass"
+).value;
+
+
+let cp=
+document.getElementById(
+"cpass"
+).value;
+
+
+if(role=="Select Role"){
+
+alert(
+"Please Select Role"
+);
+
+return false;
+
+}
+
+
+if(p!=cp){
+
+alert(
+"Passwords do not match"
+);
+
+return false;
+
+}
+
+
+
+// get existing users
+let users=
+
+JSON.parse(
+
+localStorage.getItem(
+"users"
+)
+
+)||[];
+
+
+
+// duplicate email check
+let exists=
+
+users.some(
+u=>u.email===email
+);
+
+
+if(exists){
+
+alert(
+"⚠ Email already registered"
+);
+
+return false;
+
+}
+
+
+
+// save user
+users.push({
+
+name:name,
+
+email:email,
+
+password:p,
+
+role:role
+
+});
+
+
+localStorage.setItem(
+
+"users",
+
+JSON.stringify(users)
+
+);
+
+
+alert(
+"✅ Account Created Successfully"
+);
+
+
+window.location=
+"index.html";
+
+
+return false;
+
+}
+
+</script>
+
+</body>
+</html>

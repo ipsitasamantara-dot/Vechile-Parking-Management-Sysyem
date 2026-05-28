@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Entry System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#08111f;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+color:white;
+}
+
+.container{
+width:550px;
+background:linear-gradient(135deg,#15253d,#0b1729);
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 35px rgba(0,0,0,.6);
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+font-size:35px;
+}
+
+input,select{
+width:100%;
+padding:16px;
+margin:12px 0;
+border:none;
+outline:none;
+border-radius:15px;
+background:#1c2e4a;
+color:white;
+font-size:15px;
+}
+
+.btn{
+width:100%;
+padding:16px;
+margin-top:15px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#ff9800,#ff6200);
+font-size:18px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+}
+
+.back{
+background:linear-gradient(90deg,#444,#222);
+}
+
+.message{
+margin-top:15px;
+text-align:center;
+color:#90ee90;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚗 Vehicle Entry</h1>
+
+<input id="owner" placeholder="Owner Name">
+
+<input id="vehicle" placeholder="Vehicle Number">
+
+<select id="type">
+
+<option value="">
+Select Vehicle Type
+</option>
+
+<option value="Car">Car</option>
+<option value="Bike">Bike</option>
+<option value="Truck">Truck</option>
+
+</select>
+
+<input id="slot" placeholder="Slot Number (P1,P2...)">
+
+<button class="btn" onclick="save()">
+Save Entry
+</button>
+
+<button class="btn back" onclick="back()">
+Back
+</button>
+
+<div id="msg" class="message"></div>
+
+</div>
+
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const firebaseConfig={
+
+apiKey:"AIzaSyBWPfYVv-gB0V3pMTN-6NehCVHrM6q7ZNE",
+authDomain:"vehicle-parking-manageme-5166a.firebaseapp.com",
+projectId:"vehicle-parking-manageme-5166a",
+storageBucket:"vehicle-parking-manageme-5166a.firebasestorage.app",
+messagingSenderId:"756346152895",
+appId:"1:756346152895:web:2a185c2d76e3a10c89e30a"
+
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+
+window.save=async function(){
+
+let owner=
+document.getElementById("owner").value.trim();
+
+let vehicle=
+document.getElementById("vehicle").value.trim();
+
+let type=
+document.getElementById("type").value;
+
+let slot=
+document.getElementById("slot").value.trim();
+
+if(
+!owner||
+!vehicle||
+!type||
+!slot
+){
+alert("Fill all fields");
+return;
+}
+
+
+try{
+
+await addDoc(
+collection(db,"vehicles"),
+{
+owner,
+vehicle,
+type,
+slot,
+time:Date.now()
+}
+);
+
+document.getElementById("msg")
+.innerHTML=
+"✅ Vehicle Saved Successfully";
+
+setTimeout(()=>{
+
+window.location.href=
+"records.html";
+
+},1000);
+
+}
+
+catch(error){
+
+console.log(error);
+
+alert(
+"❌ "+error.message
+);
+
+}
+
+}
+
+
+window.back=function(){
+
+window.location=
+"gaurd.html"
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#08111f;
+color:white;
+min-height:100vh;
+padding:30px;
+}
+
+#notifications{
+
+margin-top:15px;
+
+}
+
+.note{
+
+background:#1c2e4a;
+
+padding:12px;
+
+border-radius:10px;
+
+margin:10px 0;
+
+}
+.nav{
+
+background:#111d30;
+
+padding:20px 30px;
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+box-shadow:0 0 25px rgba(0,0,0,.5);
+
+margin-bottom:30px;
+
+}
+
+.logo{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:orange;
+
+}
+
+.logout{
+
+padding:12px 25px;
+
+border:none;
+
+border-radius:12px;
+
+background:
+linear-gradient(
+90deg,
+#ff9800,
+#ff6200
+);
+
+color:white;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.container{
+
+max-width:1200px;
+
+margin:auto;
+
+}
+
+h1{
+
+margin-bottom:25px;
+
+}
+
+.panel{
+
+background:
+linear-gradient(
+135deg,
+#15253d,
+#0b1729
+);
+
+padding:35px;
+
+border-radius:30px;
+
+margin-bottom:30px;
+
+box-shadow:
+0 0 30px rgba(0,0,0,.5);
+
+}
+
+.top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+margin-bottom:20px;
+
+}
+
+.icon{
+
+font-size:60px;
+
+width:90px;
+
+height:90px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+rgba(255,255,255,.1);
+
+border-radius:50%;
+
+}
+
+.top p{
+
+opacity:.7;
+
+margin-top:10px;
+
+}
+
+.card{
+
+background:#15253d;
+padding:25px;
+border-radius:20px;
+transition:.5s;
+
+}
+
+#notifications{
+
+max-height:300px;
+
+overflow-y:auto;
+
+margin-top:15px;
+
+}
+
+#chatIcon{
+
+position:fixed;
+
+right:25px;
+
+bottom:25px;
+
+width:65px;
+
+height:65px;
+
+border-radius:50%;
+
+background:orange;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:30px;
+
+cursor:pointer;
+
+z-index:9999;
+
+}
+
+
+#chatBox{
+
+position:fixed;
+
+right:25px;
+
+bottom:100px;
+
+width:320px;
+
+background:#15253d;
+
+padding:20px;
+
+border-radius:20px;
+
+display:none;
+
+z-index:9999;
+
+box-shadow:
+0 0 20px rgba(0,0,0,.5);
+
+}
+#msgs{
+
+height:200px;
+
+overflow:auto;
+
+margin:10px 0;
+
+}
+
+.note{
+
+background:#1c2e4a;
+
+padding:12px;
+
+border-radius:12px;
+
+margin:10px 0;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+.remove{
+
+background:red;
+
+color:white;
+
+border:none;
+
+padding:5px 10px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+.cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+
+}
+
+.card{
+
+background:#15253d;
+
+padding:30px;
+
+border-radius:20px;
+
+transition:.5s;
+
+}
+
+#clock{
+
+font-size:20px;
+
+color:orange;
+
+text-align:center;
+
+margin-bottom:20px;
+
+font-weight:bold;
+
+}
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.btn{
+
+padding:14px 22px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:15px;
+
+background:
+linear-gradient(
+90deg,
+#ff9800,
+#ff6200
+);
+
+color:white;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+canvas{
+
+margin-top:20px;
+max-height:350px;
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="nav">
+
+<div class="logo">
+
+ADMIN PANEL
+
+</div>
+
+<button
+class="logout"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+
+<h1>
+
+Welcome Admin 👋
+
+</h1>
+
+<div id="clock"></div>
+
+<div class="panel">
+
+<div class="top">
+
+<div>
+
+<h2>
+Analytics Dashboard
+</h2>
+
+<p>
+
+Monitor parking insights and revenue in real time
+
+</p>
+
+</div>
+
+<div class="icon">
+📊
+</div>
+
+</div>
+
+<canvas id="myChart"></canvas>
+
+</div>
+
+
+
+
+
+<div class="cards">
+
+<div class="card">
+
+<h2>
+Manage Slots
+</h2>
+
+
+<p>
+Control parking slot allocation
+</p>
+
+<button
+class="btn"
+onclick="window.location='slots.html'">
+
+Open
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+🔔 Notifications
+</h2>
+
+<div id="notifications">
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+Manage Guards
+</h2>
+
+<p>
+Add and monitor guards
+</p>
+
+<button
+class="btn"
+onclick="window.location='guards.html'">
+
+Manage
+
+</button>
+</div>
+
+
+
+<div class="card">
+
+<h2>
+View Reports
+</h2>
+
+<p>
+Check vehicle records
+</p>
+
+<button
+class="btn"
+onclick=window.location='report.html'>
+
+Open
+
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+Power BI Analytics
+</h2>
+
+<p>
+Advanced business insights
+</p>
+
+<button class="btn">
+
+View
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const firebaseConfig={
+
+apiKey:"AIzaSyBWPfYVv-gB0V3pMTN-6NehCVHrM6q7ZNE",
+
+authDomain:"vehicle-parking-manageme-5166a.firebaseapp.com",
+
+projectId:"vehicle-parking-manageme-5166a",
+
+storageBucket:"vehicle-parking-manageme-5166a.firebasestorage.app",
+
+messagingSenderId:"756346152895",
+
+appId:"1:756346152895:web:2a185c2d76e3a10c89e30a"
+
+};
+
+
+const app=
+initializeApp(firebaseConfig);
+
+const db=
+getFirestore(app);
+
+
+
+// notifications
+
+function addNotification(msg){
+
+let notes=
+JSON.parse(
+localStorage.getItem(
+"notifications"
+)
+)||[];
+
+
+notes.unshift({
+
+message:msg,
+
+time:new Date()
+.toLocaleString()
+
+});
+
+
+localStorage.setItem(
+
+"notifications",
+
+JSON.stringify(notes)
+
+);
+
+showNotifications();
+
+}
+
+
+
+function showNotifications(){
+
+let notes=
+JSON.parse(
+localStorage.getItem(
+"notifications"
+)
+)||[];
+
+
+let txt="";
+
+
+notes.forEach((n,index)=>{
+
+txt+=`
+
+<div class="note">
+
+<div>
+
+${n.message}
+
+<br>
+
+<small>${n.time}</small>
+
+</div>
+
+<button
+class="remove"
+onclick="deleteNotification(${index})">
+
+❌
+
+</button>
+
+</div>
+
+`;
+
+});
+
+
+document
+.getElementById(
+"notifications"
+)
+.innerHTML=
+txt;
+
+}
+
+
+
+window.deleteNotification=
+function(index){
+
+let notes=
+JSON.parse(
+localStorage.getItem(
+"notifications"
+)
+)||[];
+
+
+notes.splice(index,1);
+
+
+localStorage.setItem(
+
+"notifications",
+
+JSON.stringify(notes)
+
+);
+
+
+showNotifications();
+
+};
+
+
+showNotifications();
+
+
+
+// FIREBASE LIVE CHART
+
+const chart=
+new Chart(
+
+document.getElementById(
+"myChart"
+),
+
+{
+
+type:"doughnut",
+
+data:{
+
+labels:[
+"Occupied",
+"Available"
+],
+
+datasets:[{
+
+data:[0,0]
+
+}]
+
+}
+
+}
+
+);
+
+
+
+onSnapshot(
+
+collection(
+db,
+"vehicles"
+),
+
+(snapshot)=>{
+
+let occupied=
+snapshot.size;
+
+let available=
+200-occupied;
+
+
+chart.data.datasets[0].data=[
+
+occupied,
+available
+
+];
+
+chart.update();
+
+}
+
+);
+
+
+
+// clock
+
+setInterval(()=>{
+
+document
+.getElementById(
+"clock"
+)
+.innerHTML=
+
+"🕒 "+
+
+new Date()
+.toLocaleString()
+},1000);
+
+function openBot(){
+
+let box=
+document.getElementById(
+"chatBox"
+);
+
+
+if(
+box.style.display==="block"
+){
+
+box.style.display=
+"none";
+
+}
+
+else{
+
+box.style.display=
+"block";
+
+}
+
+}
+function reply(){
+
+let q=
+document
+.getElementById(
+"q"
+)
+.value
+.toLowerCase();
+
+
+let ans=
+"Sorry, not understood";
+
+
+if(
+q.includes("book")
+){
+
+ans=
+"Go to booking page and select slot.";
+
+}
+
+else if(
+q.includes("payment")
+){
+
+ans=
+"Open payment history page.";
+
+}
+
+else if(
+q.includes("qr")
+){
+
+ans=
+"Generate QR and scan from scanner page.";
+
+}
+
+
+document
+.getElementById(
+"msgs"
+)
+.innerHTML +=
+
+"<p>👤 "+q+"</p>"+
+
+"<p>🤖 "+ans+"</p>";
+
+
+document
+.getElementById(
+"q"
+)
+.value="";
+
+}
+
+</script>
+
+
+<div id="chatIcon"
+onclick="openBot()">
+
+🤖
+
+</div>
+
+
+<div id="chatBox">
+
+<h3>
+AI Assistant
+</h3>
+
+
+<div id="msgs">
+
+</div>
+
+
+<input
+id="q"
+placeholder="Ask something">
+
+
+<button
+onclick="reply()">
+
+Send
+
+</button>
+
+</div>
+<!-- CHATBOT BUTTON -->
+
+<button id="chatbot-toggle">
+🤖
+</button>
+
+<!-- CHATBOT WINDOW -->
+
+<div id="chatbot-window">
+
+<iframe 
+    src="chatbot.html"
+    width="100%"
+    height="100%"
+    style="border:none;">
+</iframe>
+
+</div>
+
+<style>
+
+#chatbot-toggle{
+position: fixed;
+bottom: 20px;
+right: 20px;
+width: 65px;
+height: 65px;
+border-radius: 50%;
+border: none;
+background: linear-gradient(135deg,#7a00ff,#ff00aa);
+color: white;
+font-size: 30px;
+cursor: pointer;
+z-index: 99999;
+box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+transition: 0.3s;
+}
+
+#chatbot-toggle:hover{
+transform: scale(1.1);
+}
+
+#chatbot-window{
+position: fixed;
+bottom: 95px;
+right: 20px;
+width: 380px;
+height: 600px;
+display: none;
+z-index: 99999;
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+background: white;
+}
+
+@media(max-width:768px){
+
+#chatbot-window{
+width: 95%;
+right: 10px;
+left: 10px;
+height: 550px;
+}
+
+}
+
+</style>
+
+<script>
+
+const chatbotToggle =
+document.getElementById("chatbot-toggle");
+
+const chatbotWindow =
+document.getElementById("chatbot-window");
+
+chatbotToggle.onclick = () => {
+
+if(chatbotWindow.style.display === "block"){
+
+chatbotWindow.style.display = "none";
+
+}else{
+
+chatbotWindow.style.display = "block";
+
+}
+
+};
+
+</script>
+</body>
+</html>
